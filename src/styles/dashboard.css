@@ -1,0 +1,511 @@
+:root {
+  --primary: #87a058;
+  --primary-dark: #6d8046;
+  --primary-light: #a8c57a;
+  --cream: #fdf8f5;
+  --white: #ffffff;
+  --text: #2c3e50;
+  --text-light: #7f8c8d;
+  --border: #e9ecef;
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-md: 0 8px 25px rgba(0,0,0,0.1);
+  --radius: 16px;
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+/* Layout */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar - Fixed & Professional */
+.sidebar {
+  width: 280px;
+  background: var(--white);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  box-shadow: var(--shadow-md);
+  z-index: 1000;
+  transition: transform 0.4s ease;
+  overflow-y: auto;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  padding: 32px 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0 0 8px 0;
+}
+
+.sidebar-header p {
+  color: var(--text-light);
+  font-size: 14px;
+  margin: 0;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 16px 0;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  padding: 16px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-nav li:hover {
+  background: #f8fff4;
+  color: var(--primary);
+}
+
+.sidebar-nav li.active {
+  background: var(--primary);
+  color: white;
+  border-left: 4px solid var(--primary-dark);
+}
+
+/* Top Header */
+.dash-header {
+  position: fixed;
+  top: 0;
+  left: 280px;
+  right: 0;
+  height: 70px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  box-shadow: var(--shadow-sm);
+  z-index: 900;
+  transition: left 0.4s ease;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.welcome-text {
+  font-size: 15px;
+  color: var(--text-light);
+}
+
+.logout-btn {
+  padding: 10px 24px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.logout-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+}
+
+/* Main Content */
+.dashboard-content {
+  margin-left: 280px;
+  margin-top: 70px;
+  padding: 40px;
+  width: 100%;
+  transition: margin-left 0.4s ease;
+}
+
+/* Stats Cards */
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.stat-card {
+  background: var(--white);
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.amount {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 12px 0;
+}
+
+.change {
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Lists Section */
+.lists-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.card h4 {
+  padding: 24px 32px 16px;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-input {
+  margin: 20px 32px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: calc(100% - 64px);
+  font-size: 15px;
+}
+
+.list-items {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.list-item:hover {
+  background: #f8fff4;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.table-badge {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  min-width: 56px;
+  text-align: center;
+  margin-right: 20px;
+}
+
+.customer-info {
+  flex: 1;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.order-id {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.status-badge {
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  color: white;
+}
+
+.pay-btn {
+  padding: 12px 24px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pay-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* Popular Dishes */
+.popular-dishes .dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+}
+
+.dish-item {
+  text-align: center;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.dish-item:hover {
+  transform: translateY(-6px);
+}
+
+.dish-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.dish-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.sales {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Mobile Overlay */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .lists-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+  }
+
+  .dash-header {
+    left: 0;
+    padding: 0 20px;
+  }
+
+  .dashboard-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-right {
+    gap: 16px;
+  }
+
+  .welcome-text {
+    display: none;
+  }
+
+  .stats-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-header {
+    padding: 0 16px;
+  }
+
+  .dashboard-content {
+    padding: 16px;
+  }
+}
+
+/* ────────────────────────────────────────────────
+   Modern + Accessible File Input Styling
+   Works great on all pages (Menu, Profile, AR)
+───────────────────────────────────────────────── */
+
+/* Hide the real file input */
+input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Styled file upload button / area */
+.custom-file-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--primary-extra-light, #e8f5e9);
+  color: var(--primary-dark);
+  border: 2px dashed var(--primary);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.custom-file-upload:hover {
+  background: var(--primary-light);
+  border-color: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(135, 160, 88, 0.18);
+}
+
+.custom-file-upload:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Icon inside button */
+.custom-file-upload::before {
+  content: "📤";
+  font-size: 1.3rem;
+}
+
+/* Show selected file name */
+.custom-file-upload.has-file::after {
+  content: attr(data-filename);
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 500;
+  word-break: break-all;
+  max-width: 100%;
+}
+
+/* Disabled state */
+.custom-file-upload:disabled,
+.custom-file-upload[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f5f5f5;
+  border-color: #ddd;
+}
+
+/* Focus state for accessibility */
+.custom-file-upload:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(135, 160, 88, 0.3);
+}
+
+/* Small variant (if needed in tight spaces) */
+.custom-file-upload.small {
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Preview area (especially useful in MenuManagement & Profile) */
+.file-preview {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.file-preview img {
+  max-width: 180px;
+  max-height: 180px;
+  border-radius: 10px;
+  margin-top: 0.75rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
